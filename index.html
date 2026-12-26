@@ -148,6 +148,7 @@ dialog p{margin:0 0 14px;font-family:var(--h);font-size:18px}
   <div class="nw"><span>淨資產<i>資產合計 − 負債合計</i></span><b id="NW">0</b></div>
   <div class="bar"><div class="row a"><span>資產</span><div class="track"><div class="fill" id="BA" style="width:0"></div></div></div><div class="row l"><span>負債</span><div class="track"><div class="fill" id="BL" style="width:0"></div></div></div></div>
   <div class="dr">負債佔比 <b id="DR">–</b><small id="DRT">負債 ÷ 資產。填了資產才會算出來。</small></div>
+  <div class="dr">短期還款力 <b id="LQ">–</b><small id="LQT">流動資產 ÷ 短期負債。填了短期負債才會算出來。</small></div>
   <div class="q"><label for="Q">明年，我最想讓哪一格變好？</label><input id="Q" maxlength="40" placeholder="例如：每月固定存下來的錢" autocomplete="off"></div>
   <div class="all" id="ALL"></div>
   <div class="acts"><button class="btn p" id="copy">複製結果</button><button class="btn" id="clear">清空這張</button></div>
@@ -156,10 +157,10 @@ dialog p{margin:0 0 14px;font-family:var(--h);font-size:18px}
  <section class="tips">
   <h2>「這個到底算不算？」</h2>
   <ul>
-   <li><b>股票、ETF</b>　用今天的市值，不是當初買進的價錢。</li>
-   <li><b>儲蓄險</b>　用現在解約拿得回來的錢，不是已經繳了多少保費。</li>
-   <li><b>房子</b>　用保守的市價；房貸填剩下的本金，不是每月繳多少。</li>
-   <li><b>勞退專戶</b>　是你的，但還不能領，這張先不算，另外記就好。</li>
+   <li><b>投資部位</b>　股票、ETF、基金用今天的市值，不是當初買進的價錢，全部加起來填一格就好。</li>
+   <li><b>保單</b>　填現在解約拿得回來的錢，不是已經繳了多少保費。純保障的保單沒有解約金，不用填。</li>
+   <li><b>房子</b>　用保守的市價，寧可低估。貸款不管哪一年到期，剩下的本金都填在「長期負債」，不用自己拆，淨資產一樣算得對。</li>
+   <li><b>勞退專戶</b>　是你的，但退休前不能領，這張先不算，另外記就好。</li>
    <li><b>算完之後</b>　跟另一半一起聊：明年，我們最想讓哪一個數字變好？</li>
   </ul>
  </section>
@@ -177,11 +178,12 @@ dialog p{margin:0 0 14px;font-family:var(--h);font-size:18px}
 <script>
 {
 const C=[
- {id:'c0',t:'a',n:'流動資產',h:'隨時可以拿來用',r:[['存款','台幣，含數位帳戶'],['外幣','換成台幣'],['定存','本金'],['股票、ETF','今天的市值'],['基金','今天的淨值'],['','其他']]},
- {id:'c1',t:'l',n:'短期負債',h:'一年內要還完',r:[['信用卡','這期還沒繳的'],['分期付款','剩下還沒付的'],['家人朋友借的','說好要還的'],['','其他']]},
- {id:'c2',t:'a',n:'非流動資產',h:'要賣掉或解約才能用',r:[['儲蓄險','現在的解約金'],['房子','保守市價'],['汽車、機車','二手價'],['','其他']]},
- {id:'c3',t:'l',n:'長期負債',h:'剩下的本金',r:[['房貸','剩下的本金'],['車貸','剩下的本金'],['學貸','剩下的本金'],['信貸','剩下的本金'],['','其他']]}];
-const EX={v:{'c0-0':260000,'c0-1':40000,'c0-2':100000,'c0-3':180000,'c0-4':30000,'c1-0':12000,'c1-1':6000,'c2-0':60000,'c2-2':35000,'c3-2':90000},n:{},q:'每月固定存下來的錢'};
+ {id:'c0',t:'a',n:'流動資產',h:'一年內就能變成現金',r:[['活存與現金','銀行、數位帳戶、身上和家裡的現金'],['定存與外幣','定存本金；外幣換成台幣'],['投資部位','股票、ETF、基金、債券，今天的市值加總'],['一年內會收回的錢','借出去說好會還的、押金、還沒入帳的退款']]},
+ {id:'c1',t:'l',n:'短期負債',h:'一年內就要付掉',r:[['信用卡與分期','還沒繳的帳單＋分期還剩的'],['還沒付的帳單','已經收到的稅單、保費、學費'],['親友借款','跟家人朋友借、說好要還的']]},
+ {id:'c2',t:'a',n:'非流動資產',h:'要賣掉或解約才拿得到',r:[['自住的房子','保守的市價'],['其他不動產','出租或投資的房子、土地、車位'],['汽機車','現在賣得掉的價錢'],['保單解約金','儲蓄險、投資型保單現在解約拿得回的']]},
+ {id:'c3',t:'l',n:'長期負債',h:'填全部剩下的本金',r:[['房屋貸款','自住和其他房子的房貸、增貸'],['車貸','剩下的本金'],['學貸與信貸','剩下的本金'],['保單借款、質押','跟保單或用股票借的錢']]}];
+C.forEach(c=>c.r.push(['','其他']));
+const EX={v:{'c0-0':260000,'c0-1':140000,'c0-2':210000,'c1-0':18000,'c2-2':35000,'c2-3':60000,'c3-2':90000},n:{},q:'每月固定存下來的錢'};
 const NAMES={me:'我',sp:'另一半',jo:'一起的'};
 const KEY='zz-networth-2026';
 const $=i=>document.getElementById(i);
@@ -210,8 +212,10 @@ function calc(){
  $('TA').textContent=f(A);$('TL').textContent=f(L);
  $('NW').textContent=$('NW2').textContent=(A-L<0?'−':'')+f(Math.abs(A-L));
  const m=Math.max(A,L,1);$('BA').style.width=(A/m*100)+'%';$('BL').style.width=(L/m*100)+'%';
- if(A>0){const r=L/A*100;$('DR').textContent=(r<1&&r>0?'不到 1':Math.round(r))+'%';$('DRT').textContent=`負債 ÷ 資產。也就是每 100 元的資產裡，有 ${r<1&&r>0?'不到 1':Math.round(r)} 元其實是還要還的。`}
+ if(A>0){const r=L/A*100;$('DR').textContent=(r<1&&r>0?'不到 1':Math.round(r))+'%';$('DRT').textContent=`負債 ÷ 資產。每 100 元的資產裡，有 ${r<1&&r>0?'不到 1':Math.round(r)} 元其實是還要還的。${r>50?'超過一半，先把高利率的債還掉會比較安心。':''}`}
  else{$('DR').textContent='–';$('DRT').textContent='負債 ÷ 資產。填了資產才會算出來。'}
+ if(sub.c1>0){const x=sub.c0/sub.c1;$('LQ').textContent=(x>=100?'100 倍以上':x.toFixed(1)+' 倍');$('LQT').textContent=x>=1?'流動資產 ÷ 短期負債。手上的錢夠付掉一年內要付的，很好。':'流動資產 ÷ 短期負債。不到 1 倍，代表一年內要付的比手上能動用的錢還多，要先處理。'}
+ else{$('LQ').textContent='–';$('LQT').textContent=sub.c0>0?'沒有短期負債，這一項不用擔心。':'流動資產 ÷ 短期負債。填了短期負債才會算出來。'}
  // household line
  const done=['me','sp','jo'].filter(k=>Object.values(st[k].v).some(x=>x>0));
  const all=$('ALL');
@@ -246,8 +250,8 @@ $('clear').addEventListener('click',()=>{const g=$('dlg');g.showModal?g.showModa
 $('no').addEventListener('click',()=>$('dlg').close());
 $('yes').addEventListener('click',()=>{st[st.cur]={v:{},n:{},q:''};save();show();snap();$('dlg').close?.()});
 $('copy').addEventListener('click',async()=>{
- const d=sheet(),{A,L}=sums(d),who=st.cur==='ex'?'範例':NAMES[st.cur];
- const txt=`我的資產負債表 2026（${who}）\n資產合計 ${f(A)}\n負債合計 ${f(L)}\n淨資產 ${A-L<0?'−':''}${f(Math.abs(A-L))}\n負債佔比 ${A>0?Math.round(L/A*100)+'%':'–'}`+(d.q?`\n明年最想讓變好的：${d.q}`:'')+`\n— 自在夫妻日記`;
+ const d=sheet(),{A,L,sub}=sums(d),who=st.cur==='ex'?'範例':NAMES[st.cur];
+ const txt=`我的資產負債表 2026（${who}）\n資產合計 ${f(A)}\n負債合計 ${f(L)}\n淨資產 ${A-L<0?'−':''}${f(Math.abs(A-L))}\n負債佔比 ${A>0?Math.round(L/A*100)+'%':'–'}`+(sub.c1>0?`\n短期還款力 ${(sub.c0/sub.c1).toFixed(1)} 倍`:'')+(d.q?`\n明年最想讓變好的：${d.q}`:'')+`\n— 自在夫妻日記`;
  const b=$('copy');try{await navigator.clipboard.writeText(txt);b.textContent='已複製 ✓'}catch(_){b.textContent='無法複製，請截圖'}setTimeout(()=>b.textContent='複製結果',2000);
 });
 
