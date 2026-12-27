@@ -301,40 +301,72 @@ $('copy').addEventListener('click',async()=>{
 
 
 async function drawShot(){
- const d=sheet(),{A,L,sub}=sums(d),ex=st.cur==='ex',ours=st.mode==='ours';
- try{await Promise.all(['400 40px Huninn','700 40px "Noto Sans TC"','400 40px "Noto Sans TC"'].map(x=>document.fonts.load(x)))}catch(_){}
- const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
- const K={bg:'#FFF7EE',red:'#9D3624',sage:'#5D6E5D',peach:'#F4D0B0',ink:'#3A2B27',grey:'#8A766E',line:'#EBD3C3',rs:'#FBE7DA',sl:'#DCE3D8'};
+ const ex=st.cur==='ex',ours=st.mode==='ours';
+ const sheets=ex?[EX]:ours?['me','sp','jo'].map(k=>st[k]):[st.me];
+ const val=k=>sheets.reduce((a,d)=>a+(d.v[k]||0),0);
+ const nm=k=>{const ns=[...new Set(sheets.map(d=>(d.n[k]||'').trim()).filter(Boolean))];return ns.join('、')};
+ try{await Promise.all(['400 40px Huninn','700 40px "Noto Sans TC"','500 40px "Noto Sans TC"'].map(x=>document.fonts.load(x)))}catch(_){}
+ const S=2,W=1080,H=1350,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const g=cv.getContext('2d');g.scale(S,S);
+ const K={bg:'#FFF7EE',top:'#FFFBF6',red:'#9D3624',sage:'#5D6E5D',peach:'#F4D0B0',ink:'#3A2B27',grey:'#8A766E',line:'#EBD3C3',rs:'#FBE7DA',sl:'#DCE3D8',yr:'#C07A5E',faint:'#CDBAB0'};
  const HF='Huninn,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',BF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
- const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
- const tx=(t,x,y,sz,c,o={})=>{g.font=`${o.b?700:400} ${sz}px ${o.h===false?BF:HF}`;g.fillStyle=c;g.textAlign=o.a||'left';g.textBaseline='alphabetic';
-  if(o.max){let s=sz;while(g.measureText(t).width>o.max&&s>20){s-=2;g.font=`${o.b?700:400} ${s}px ${o.h===false?BF:HF}`}}g.fillText(t,x,y)};
+ const rr=(x,y,w,h,r,c,st)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(c){g.fillStyle=c;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=2;g.stroke()}};
+ const font=(sz,w,h)=>`${w||400} ${sz}px ${h===false?BF:HF}`;
+ // draw text fitted into maxW; returns width used
+ const tx=(t,x,y,sz,c,o={})=>{t=String(t);let s=sz;g.font=font(s,o.w,o.h);
+  if(o.max){while(g.measureText(t).width>o.max&&s>(o.min||14)){s-=1;g.font=font(s,o.w,o.h)}
+   if(g.measureText(t).width>o.max){while(t.length>1&&g.measureText(t+'…').width>o.max)t=t.slice(0,-1);t+='…'}}
+  g.fillStyle=c;g.textAlign=o.a||'left';g.textBaseline='middle';g.fillText(t,x,y);return g.measureText(t).width};
+ const dash=(x1,x2,y,c)=>{g.strokeStyle=c;g.lineWidth=2;g.setLineDash([7,6]);g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke();g.setLineDash([])};
  const m=n=>(n<0?'−':'')+f(Math.abs(n));
  g.fillStyle=K.bg;g.fillRect(0,0,W,H);
+ // top banner
+ g.fillStyle=K.top;g.fillRect(0,0,W,120);g.fillStyle=K.red;g.fillRect(0,116,W,4);
  const logo=document.querySelector('.brand img');
- g.save();g.beginPath();g.arc(120,110,40,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.clip();try{g.drawImage(logo,80,70,80,80)}catch(_){}g.restore();
- g.strokeStyle=K.line;g.lineWidth=3;g.beginPath();g.arc(120,110,40,0,Math.PI*2);g.stroke();
- tx('自在夫妻日記',180,124,36,K.ink);tx('2026',1000,124,36,K.grey,{a:'right'});
- const who=ex?'範例':ours?'（'+NAMES[st.cur]+'）':'';
- tx((ours?'我們的':'我的')+'資產負債表',80,250,76,K.red,{max:ex||ours?700:920});
- if(ex){rr(780,186,220,80,40,K.sage);tx('範例・假數字',890,240,34,'#fff',{a:'center'})}
- else if(ours){tx(who,1000,246,40,K.grey,{a:'right'})}
- rr(80,300,920,230,32,K.red);
- tx('淨資產',130,375,42,K.peach);tx('資產合計 − 負債合計',950,375,28,K.peach,{a:'right',h:false});
- tx(m(A-L),130,490,104,'#fff',{b:1,h:false,max:820});
- const mx=Math.max(A,L,1),bw=560;
- [['資產',A,K.red],['負債',L,K.sage]].forEach(([n,v,c],i)=>{const y=590+i*80;tx(n,80,y+38,34,K.ink);rr(170,y,bw,50,25,'#F3E4D8');if(v>0)rr(170,y,Math.max(50,bw*v/mx),50,25,c);tx(f(v),1000,y+40,40,c,{a:'right',b:1,h:false,max:250})});
- const box=[['流動資產',sub.c0,K.rs,K.red],['非流動資產',sub.c2,K.rs,K.red],['短期負債',sub.c1,K.sl,K.sage],['長期負債',sub.c3,K.sl,K.sage]];
- box.forEach(([n,v,bg,c],i)=>{const x=80+(i%2)*470,y=770+Math.floor(i/2)*160;rr(x,y,450,140,24,bg);tx(n,x+30,y+55,34,c);tx(f(v),x+420,y+115,48,c,{a:'right',b:1,h:false,max:390})});
- const y0=1092;g.strokeStyle=K.line;g.setLineDash([12,10]);g.beginPath();g.moveTo(80,y0);g.lineTo(1000,y0);g.stroke();g.setLineDash([]);
- tx('負債佔比',80,y0+62,34,K.sage);tx(A>0?(L/A*100<1&&L>0?'不到 1%':Math.round(L/A*100)+'%'):'–',480,y0+64,46,K.sage,{a:'right',b:1,h:false});
- tx('短期還款力',540,y0+62,34,K.sage);tx(sub.c1>0?(sub.c0/sub.c1>=100?'100 倍+':(sub.c0/sub.c1).toFixed(1)+' 倍'):'–',1000,y0+64,46,K.sage,{a:'right',b:1,h:false});
- let ly=y0+122;
- if(ours&&!ex){const done=['me','sp','jo'].filter(k=>Object.values(st[k].v).some(x=>x>0));if(done.length>1){let T=0;done.forEach(k=>{const s=sums(st[k]);T+=s.A-s.L});tx('我們的淨資產合計　'+m(T),80,ly,36,K.red,{max:920});ly+=52}}
- if(goal()){tx((ours?'明年，我們一起：':'明年最想讓變好：')+goal(),80,ly,32,K.ink,{max:920})}
- tx(ex?'範例圖，全部是假數字':'在自己的手機上算出來的，數字沒有上傳',80,1322,26,K.grey,{h:false});
- tx('freelifeduo.github.io/net-worth',1000,1322,26,K.grey,{a:'right',h:false});
- if(ex){g.save();g.translate(W/2,H/2);g.rotate(-Math.PI/7);g.globalAlpha=.07;tx('範例',0,80,320,K.sage,{a:'center'});g.restore()}
+ g.save();g.beginPath();g.arc(88,60,32,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.clip();try{g.drawImage(logo,56,28,64,64)}catch(_){}g.restore();
+ g.strokeStyle=K.line;g.lineWidth=2;g.beginPath();g.arc(88,60,33,0,Math.PI*2);g.stroke();
+ const tw=tx((ours?'我們的':'我的')+'資產負債表',140,62,54,K.red,{max:560});tx('2026',150+tw,70,28,K.yr);
+ const now=new Date();tx('自在夫妻日記',1024,40,26,K.grey,{a:'right'});
+ tx('記錄日 '+(now.getMonth()+1)+' / '+now.getDate(),1024,84,26,K.red,{a:'right'});
+ // who / example row
+ let y=150;
+ if(ex){rr(56,y-17,250,34,17,K.red);tx('範例・全部是假數字',181,y,20,'#fff',{a:'center',h:false,w:500})}
+ if(ours&&!ex)tx('我＋另一半＋一起的　三張加總',56,y,22,K.grey,{h:false,w:500});
+ if(ours&&ex){tx('我＋另一半＋一起的　三張加總',330,y,22,K.grey,{h:false,w:500})}
+ const RH=42,CW=475,LX=56,RX=549;
+ const sum={};
+ function card(c,x,y0,first){
+  const isA=c.t==='a',col=isA?K.red:K.sage,bg=isA?K.rs:K.sl,h=RH*(c.r.length+2);
+  rr(x,y0,CW,h,first?[0,0,18,18]:18,'#fff',K.line);
+  tx(c.n,x+16,y0+RH/2,26,col);tx(c.h,x+CW-16,y0+RH/2,16,K.grey,{a:'right',h:false,w:500,max:240});
+  let s=0;
+  c.r.forEach((r,i)=>{const k=c.id+'-'+i,v=val(k),yy=y0+RH*(i+1);s+=v;dash(x+2,x+CW-2,yy,K.line);
+   let name=r[0];if(!name){const u=nm(k);name=u?'其他：'+u:'其他'}
+   tx(name,x+16,yy+RH/2,24,K.ink,{max:CW-200});
+   if(v)tx(f(v),x+CW-16,yy+RH/2,23,K.ink,{a:'right',h:false,w:500,max:170});else tx('–',x+CW-16,yy+RH/2,23,K.faint,{a:'right',h:false})});
+  const sy=y0+h-RH;g.save();g.beginPath();g.roundRect(x+1,sy,CW-2,RH-1,[0,0,17,17]);g.fillStyle=bg;g.fill();g.restore();
+  tx('小計',x+16,sy+RH/2,23,col);tx(f(s),x+CW-16,sy+RH/2,23,col,{a:'right',h:false,w:700,max:200});dash(x+CW-16-Math.min(200,Math.max(140,g.measureText(f(s)).width)),x+CW-16,sy+RH/2+16,col);
+  sum[c.id]=s;return y0+h};
+ const cm=Object.fromEntries(C.map(c=>[c.id,c]));
+ y=176;
+ rr(LX,y,CW,44,[18,18,0,0],K.red);tx('資產｜今天值多少',LX+CW/2,y+22,30,'#fff',{a:'center'});
+ rr(RX,y,CW,44,[18,18,0,0],K.sage);tx('負債｜還剩多少要還',RX+CW/2,y+22,30,'#fff',{a:'center'});
+ let ly=card(cm.c0,LX,y+44,1);ly=card(cm.c2,LX,ly+12,0);
+ let ry=card(cm.c1,RX,y+44,1);ry=card(cm.c3,RX,ry+12,0);
+ const A=sum.c0+sum.c2,L=sum.c1+sum.c3;
+ const rb=(yy,k,sub,v,red)=>{rr(RX,yy,CW,74,18,red?K.red:'#fff',red?null:K.line);const c=red?'#fff':K.sage;
+  tx(k,RX+18,yy+(sub?26:37),26,c);if(sub)sub.split('\n').forEach((s,i)=>tx(s,RX+18,yy+50+i*16,15,red?K.peach:K.grey,{h:false,w:500}));
+  tx(v,RX+CW-18,yy+37,28,c,{a:'right',h:false,w:700,max:260})};
+ ry+=12;rb(ry,'淨資產','資產合計 − 負債合計',m(A-L),1);ry+=84;
+ rb(ry,'負債佔比','負債 ÷ 資產',A>0?(L/A*100<1&&L>0?'不到 1%':Math.round(L/A*100)+'%'):'–');ry+=84;
+ rb(ry,'短期還款力','流動資產 ÷ 短期負債\n（不含貸款月付）',sum.c1>0?(sum.c0/sum.c1>=100?'100 倍以上':(sum.c0/sum.c1).toFixed(1)+' 倍'):'–');ry+=74;
+ let ty=Math.max(ly,ry)+14;
+ rr(LX,ty,CW,56,18,K.peach);tx('資產合計',LX+18,ty+28,26,K.red);tx(f(A),LX+CW-18,ty+28,26,K.red,{a:'right',h:false,w:700,max:280});
+ rr(RX,ty,CW,56,18,K.sl);tx('負債合計',RX+18,ty+28,26,K.sage);tx(f(L),RX+CW-18,ty+28,26,K.sage,{a:'right',h:false,w:700,max:280});
+ ty+=56+40;
+ const q=goal()||'',qw=tx(ours?'明年，我們一起：':'明年，我最想讓哪一格變好？',56,ty,27,K.ink);
+ g.fillStyle=K.red;g.fillRect(70+qw,ty+20,1024-70-qw,3);
+ if(q)tx(q,(70+qw+1024)/2,ty+2,23,K.red,{a:'center',h:false,w:500,max:1024-90-qw});
+ tx(ex?'範例圖，全部是假數字｜數字只在自己的手機上算，沒有上傳':'在自己的手機上算出來的，數字沒有上傳｜freelifeduo.github.io/net-worth',W/2,H-24,18,K.grey,{a:'center',h:false,w:500,max:960});
  return cv.toDataURL('image/png');
 }
 $('mk').addEventListener('click',async()=>{const b=$('mk');b.textContent='畫圖中…';
