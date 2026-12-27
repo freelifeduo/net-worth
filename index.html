@@ -87,6 +87,8 @@ body.isex .exbadge{display:block}
 .dr small{display:block;font-family:var(--b);font-size:14px;color:var(--grey);margin-top:2px}
 .q{margin-top:16px}
 .q label{font-family:var(--h);font-size:18px;display:block}
+.q .qh{display:block;font-size:14px;color:var(--grey);margin-top:2px}
+.all small{display:block;font-size:14px;color:var(--grey);margin-top:2px}
 .q input{width:100%;height:46px;margin-top:6px;border:0;border-bottom:3px solid var(--red);background:transparent;font-size:17px;color:var(--red)}
 .all{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line);font-size:15px;color:var(--grey);display:none}
 .all b{color:var(--ink)}
@@ -171,8 +173,9 @@ dialog p{margin:0 0 14px;font-family:var(--h);font-size:18px}
   <div class="bar"><div class="row a"><span>資產</span><div class="track"><div class="fill" id="BA" style="width:0"></div></div></div><div class="row l"><span>負債</span><div class="track"><div class="fill" id="BL" style="width:0"></div></div></div></div>
   <div class="dr">負債佔比 <b id="DR">–</b><small id="DRT">負債 ÷ 資產。填了資產才會算出來。</small></div>
   <div class="dr">短期還款力 <b id="LQ">–</b><small id="LQT">流動資產 ÷ 短期負債（不含房貸、車貸每月要繳的）。填了短期負債才會算出來。</small></div>
-  <div class="q"><label for="Q">明年，我最想讓哪一格變好？</label><input id="Q" maxlength="40" placeholder="例如：每月固定存下來的錢" autocomplete="off"></div>
+  <div class="q mineonly"><label for="Q">明年，我最想讓哪一格變好？</label><span class="qh">不用跟別人比，比今年的自己好一點就好。</span><input id="Q" maxlength="40" placeholder="例如：每月固定存下來的錢" autocomplete="off"></div>
   <div class="all" id="ALL"></div>
+  <div class="q ours"><label for="QO">明年，我們想一起讓什麼變好？</label><span class="qh">兩個人先各說一個，再選一個一起努力。</span><input id="QO" maxlength="40" placeholder="例如：一起存一筆旅行基金" autocomplete="off"></div>
   <div class="acts"><button class="btn p" id="copy">複製結果</button><button class="btn" id="clear">清空這張</button></div>
   <button class="toshot" id="toshot">📷 把結果存成一張圖 ↓<small>點這裡，下面會幫你畫好一張圖，長按就能存到相簿。</small></button>
  </section>
@@ -214,7 +217,7 @@ const C=[
  {id:'c1',t:'l',n:'短期負債',h:'一年內就要付掉',r:[['信用卡','這期還沒繳的'],['分期付款','還剩多少沒付'],['還沒付的帳單','已經收到的稅單、保費、學費'],['親友借款','說好要還的'],['','一年內要付的其他款項']]},
  {id:'c2',t:'a',n:'非流動資產',h:'短期內不會動用',r:[['自住的房子','保守的市價'],['其他不動產','出租或投資的房子、土地、車位'],['汽車','現在賣得掉的價錢'],['機車','現在賣得掉的價錢'],['保單現金價值','儲蓄險、終身壽險才有，可問保險公司'],['','例如收藏品、公司股份']]},
  {id:'c3',t:'l',n:'長期負債',h:'全部剩下的本金，含今年要繳的',r:[['房貸','含增貸'],['車貸','剩下的本金'],['學貸','剩下的本金'],['信貸','剩下的本金'],['保單借款','跟保單借的錢'],['股票質押','用股票借的錢'],['','其他還沒還完的借款']]}];
-const EX={v:{'c0-0':8000,'c0-1':230000,'c0-2':2000,'c0-3':100000,'c0-4':40000,'c0-5':60000,'c0-6':120000,'c0-7':30000,'c1-0':12000,'c1-1':6000,'c2-3':35000,'c2-4':60000,'c3-2':60000,'c3-3':30000},n:{},q:'每月固定存下來的錢'};
+const EX={v:{'c0-0':8000,'c0-1':230000,'c0-2':2000,'c0-3':100000,'c0-4':40000,'c0-5':60000,'c0-6':120000,'c0-7':30000,'c1-0':12000,'c1-1':6000,'c2-3':35000,'c2-4':60000,'c3-2':60000,'c3-3':30000},n:{},q:'每月固定存下來的錢',oq:'一起存一筆旅行基金'};
 const NAMES={me:'我',sp:'另一半',jo:'一起的'};
 const KEY='zz-networth-2026-v3';
 const $=i=>document.getElementById(i);
@@ -226,6 +229,7 @@ function load(d){
  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.me)st=s}catch(e){}
  if(d&&d.me)st=d;
 }
+function fix(){if(st.oq===undefined)st.oq=(st.jo&&st.jo.q)||(st.me&&st.me.q)||(st.sp&&st.sp.q)||''}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 const S=$('S');
@@ -234,6 +238,7 @@ S.insertAdjacentHTML('beforeend',C.map(c=>`<div class="card ${c.t}" id="${c.id}"
  `<div class="sub">小計<b id="s-${c.id}">0</b></div></div>`).join(''));
 const res=document.querySelector('.res');res.id='result';
 
+function goal(){return st.mode==='ours'?(st.cur==='ex'?EX.oq:st.oq):sheet().q}
 function sheet(){return st.cur==='ex'?EX:st[st.cur]}
 function sums(d){let A=0,L=0;const sub={};for(const c of C){let s=0;c.r.forEach((_,i)=>s+=d.v[c.id+'-'+i]||0);sub[c.id]=s;if(c.t==='a')A+=s;else L+=s}return{A,L,sub}}
 
@@ -252,7 +257,7 @@ function calc(){
  const done=['me','sp','jo'].filter(k=>Object.values(st[k].v).some(x=>x>0));
  const all=$('ALL');
  if(st.mode==='ours'&&st.cur!=='ex'&&done.length>1){let T=0;const parts=done.map(k=>{const s=sums(st[k]),n=s.A-s.L;T+=n;return `${NAMES[k]} ${n<0?'−':''}${f(Math.abs(n))}`});
-  all.style.display='block';all.innerHTML=`我們的淨資產合計（${parts.join('＋')}）＝ <b>${T<0?'−':''}${f(Math.abs(T))}</b>`}
+  all.style.display='block';all.innerHTML=`我們的淨資產合計（${parts.join('＋')}）＝ <b>${T<0?'−':''}${f(Math.abs(T))}</b><small>這是我們兩個人一起累積的。</small>`}
  else all.style.display='none';
 }
 
@@ -267,6 +272,7 @@ function show(){
  document.querySelectorAll('input.v').forEach(e=>{const x=d.v[e.dataset.k];e.value=x?f(x):'';e.disabled=ex});
  document.querySelectorAll('input.nm').forEach(e=>{e.value=d.n[e.id.slice(2)]||'';e.disabled=ex});
  $('Q').value=d.q||'';$('Q').disabled=ex;
+ $('QO').value=(ex?EX.oq:st.oq)||'';$('QO').disabled=ex;
  $('clear').style.display=ex?'none':'';
  calc();resetShot();
 }
@@ -281,6 +287,7 @@ S.addEventListener('input',e=>{
  save();calc();snap();if($("SHOT").classList.contains("done"))resetShot();
 });
 S.addEventListener('focusin',e=>{if(e.target.classList.contains('v'))setTimeout(()=>e.target.select?.(),0)});
+$('QO').addEventListener('input',e=>{if(st.cur!=='ex'){st.oq=e.target.value;save();snap()}});
 $('Q').addEventListener('input',e=>{if(st.cur!=='ex'){sheet().q=e.target.value;save();snap()}});
 $('go').addEventListener('click',e=>{e.preventDefault();res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('clear').addEventListener('click',()=>{const g=$('dlg');g.showModal?g.showModal():($('yes').click())});
@@ -288,7 +295,7 @@ $('no').addEventListener('click',()=>$('dlg').close());
 $('yes').addEventListener('click',()=>{st[st.cur]={v:{},n:{},q:''};save();show();snap();$('dlg').close?.()});
 $('copy').addEventListener('click',async()=>{
  const d=sheet(),{A,L,sub}=sums(d),who=st.cur==='ex'?'範例':st.mode==='ours'?NAMES[st.cur]:'';
- const txt=`${st.mode==='ours'?'我們的':'我的'}資產負債表 2026${who?'（'+who+'）':''}\n資產合計 ${f(A)}\n負債合計 ${f(L)}\n淨資產 ${A-L<0?'−':''}${f(Math.abs(A-L))}\n負債佔比 ${A>0?Math.round(L/A*100)+'%':'–'}`+(sub.c1>0?`\n短期還款力 ${(sub.c0/sub.c1).toFixed(1)} 倍`:'')+(d.q?`\n明年最想讓變好的：${d.q}`:'')+`\n— 自在夫妻日記`;
+ const txt=`${st.mode==='ours'?'我們的':'我的'}資產負債表 2026${who?'（'+who+'）':''}\n資產合計 ${f(A)}\n負債合計 ${f(L)}\n淨資產 ${A-L<0?'−':''}${f(Math.abs(A-L))}\n負債佔比 ${A>0?Math.round(L/A*100)+'%':'–'}`+(sub.c1>0?`\n短期還款力 ${(sub.c0/sub.c1).toFixed(1)} 倍`:'')+(goal()?`\n${st.mode==='ours'?'明年，我們一起：':'明年最想讓變好的：'}${goal()}`:'')+`\n— 自在夫妻日記`;
  const b=$('copy');try{await navigator.clipboard.writeText(txt);b.textContent='已複製 ✓'}catch(_){b.textContent='無法複製，請截圖'}setTimeout(()=>b.textContent='複製結果',2000);
 });
 
@@ -324,7 +331,7 @@ async function drawShot(){
  tx('短期還款力',540,y0+62,34,K.sage);tx(sub.c1>0?(sub.c0/sub.c1>=100?'100 倍+':(sub.c0/sub.c1).toFixed(1)+' 倍'):'–',1000,y0+64,46,K.sage,{a:'right',b:1,h:false});
  let ly=y0+122;
  if(ours&&!ex){const done=['me','sp','jo'].filter(k=>Object.values(st[k].v).some(x=>x>0));if(done.length>1){let T=0;done.forEach(k=>{const s=sums(st[k]);T+=s.A-s.L});tx('我們的淨資產合計　'+m(T),80,ly,36,K.red,{max:920});ly+=52}}
- if(d.q){tx('明年最想讓變好：'+d.q,80,ly,32,K.ink,{max:920})}
+ if(goal()){tx((ours?'明年，我們一起：':'明年最想讓變好：')+goal(),80,ly,32,K.ink,{max:920})}
  tx(ex?'範例圖，全部是假數字':'在自己的手機上算出來的，數字沒有上傳',80,1322,26,K.grey,{h:false});
  tx('freelifeduo.github.io/net-worth',1000,1322,26,K.grey,{a:'right',h:false});
  if(ex){g.save();g.translate(W/2,H/2);g.rotate(-Math.PI/7);g.globalAlpha=.07;tx('範例',0,80,320,K.sage,{a:'center'});g.restore()}
@@ -337,7 +344,7 @@ $('toshot').addEventListener('click',()=>{$('SHOT').scrollIntoView({behavior:mat
 function resetShot(){$('SHOT').classList.remove('done');$('IMG').removeAttribute('src');$('mk').textContent=st.cur==='ex'?'產生範例圖':(st.mode==='ours'?'產生這張的圖':'產生我的圖')}
 const h=window.claude?.hot;
 function snap(){h?.snapshot?.(()=>st)}
-function start(d){load(d);show()}
+function start(d){load(d);fix();show()}
 h?.ready?h.ready(start):start(null);
 }
 </script>
