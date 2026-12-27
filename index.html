@@ -120,7 +120,7 @@ dialog p{margin:0 0 14px;font-family:var(--h);font-size:18px}
  .side.l{margin-top:6px}
 }
 @media(min-width:701px){.dock{display:none}body{padding-bottom:0}}
-.toshot{display:none;margin-top:16px;width:100%;text-align:left;background:var(--redsoft);color:var(--red);border:2px dashed var(--red);border-radius:16px;padding:12px 16px;cursor:pointer;font-family:var(--h);font-size:17px}
+.toshot{display:block;margin-top:16px;width:100%;text-align:left;background:var(--redsoft);color:var(--red);border:2px dashed var(--red);border-radius:16px;padding:12px 16px;cursor:pointer;font-family:var(--h);font-size:17px}
 .toshot small{display:block;font-family:var(--b);font-size:14px;color:var(--ink);margin-top:2px}
 .toshot.on{display:block}
 .shot{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin:0 0 16px}
@@ -177,7 +177,7 @@ dialog p{margin:0 0 14px;font-family:var(--h);font-size:18px}
   <div class="all" id="ALL"></div>
   <div class="q ours"><label for="QO">明年，我們想一起讓什麼變好？</label><span class="qh">兩個人先各說一個，再選一個一起努力。</span><input id="QO" maxlength="40" placeholder="例如：一起存一筆旅行基金" autocomplete="off"></div>
   <div class="acts"><button class="btn p" id="copy">複製結果</button><button class="btn" id="clear">清空這張</button></div>
-  <button class="toshot" id="toshot">📷 把結果存成一張圖 ↓<small>點這裡，下面會幫你畫好一張圖，長按就能存到相簿。</small></button>
+  <button class="toshot" id="toshot">📷 把結果存成一張圖 ↓<small id="toshotT">填好數字後點這裡，就能存成自己的圖。</small></button>
  </section>
 
  <section class="shot" id="SHOT">
@@ -252,7 +252,7 @@ function calc(){
  else{$('DR').textContent='–';$('DRT').textContent='負債 ÷ 資產。填了資產才會算出來。'}
  if(sub.c1>0){const x=sub.c0/sub.c1;$('LQ').textContent=(x>=100?'100 倍以上':x.toFixed(1)+' 倍');$('LQT').textContent=x>=1?'流動資產 ÷ 短期負債（不含貸款月付）。手上的錢夠付清卡費、帳單和親友借款。':'流動資產 ÷ 短期負債（不含貸款月付）。不到 1 倍，手上能動用的錢還不夠付清卡費、帳單和親友借款，要先處理。'}
  else{$('LQ').textContent='–';$('LQT').textContent=sub.c0>0?'沒有卡費、帳單或親友借款，這一項不用擔心。':'流動資產 ÷ 短期負債（不含房貸、車貸每月要繳的）。填了短期負債才會算出來。'}
- $('toshot').classList.toggle('on',A>0||L>0);
+ $('toshotT').textContent=hasData()?'點這裡，下面會幫你畫好一張圖，長按就能存到相簿。':'填好數字後點這裡，就能存成自己的圖。';
  // household line
  const done=['me','sp','jo'].filter(k=>Object.values(st[k].v).some(x=>x>0));
  const all=$('ALL');
@@ -369,10 +369,11 @@ async function drawShot(){
  tx(ex?'範例圖，全部是假數字｜數字只在自己的手機上算，沒有上傳':'在自己的手機上算出來的，數字沒有上傳｜freelifeduo.github.io/net-worth',W/2,H-24,18,K.grey,{a:'center',h:false,w:500,max:960});
  return cv.toDataURL('image/png');
 }
-$('mk').addEventListener('click',async()=>{const b=$('mk');b.textContent='畫圖中…';
+$('mk').addEventListener('click',async()=>{const b=$('mk');if(!hasData()){b.textContent='先填數字才畫得出來喔';setTimeout(resetShot,2000);return}b.textContent='畫圖中…';
  try{const u=await drawShot(),im=$('IMG');im.src=u;im.alt=(st.mode==='ours'?'我們的':'我的')+'資產負債表結果圖';$('SHOT').classList.add('done');im.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){b.textContent='畫不出來，請直接截圖';return}
  b.textContent='重新產生';});
-$('toshot').addEventListener('click',()=>{$('SHOT').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$('mk').click()});
+function hasData(){if(st.cur==='ex')return true;const ks=st.mode==='ours'?['me','sp','jo']:['me'];return ks.some(k=>Object.values(st[k].v).some(x=>x>0))}
+$('toshot').addEventListener('click',()=>{if(!hasData()){$('S').scrollIntoView({behavior:'smooth',block:'start'});return}$('SHOT').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$('mk').click()});
 function resetShot(){$('SHOT').classList.remove('done');$('IMG').removeAttribute('src');$('mk').textContent=st.cur==='ex'?'產生範例圖':(st.mode==='ours'?'產生這張的圖':'產生我的圖')}
 const h=window.claude?.hot;
 function snap(){h?.snapshot?.(()=>st)}
