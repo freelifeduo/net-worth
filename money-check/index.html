@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="自在夫妻日記｜婚前一定要聊的 7 件金錢話題，兩個人各自填、再一起對照。">
+<title>婚前財務對帳表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one A4-like sheet per section group, two columns 我／你 per question so the couple fills separately then compares */
+:root{
+  --paper:#fbf6f2; --sheet:#ffffff; --ink:#3d2a24; --muted:#8a6f66;
+  --clay:#b5573a; --clay-soft:#f3e1d8; --line:#e6d3ca;
+  --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1f1714; --sheet:#2a201c; --ink:#f3e7e1; --muted:#c2a99f;
+  --clay:#e08a6c; --clay-soft:#3b2a24; --line:#4a3831; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1f1714; --sheet:#2a201c; --ink:#f3e7e1; --muted:#c2a99f;
+  --clay:#e08a6c; --clay-soft:#3b2a24; --line:#4a3831; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:40px clamp(20px,5vw,48px);display:flex;flex-direction:column;gap:28px}
+header.top{text-align:center;display:flex;flex-direction:column;gap:6px}
+.brand{font-family:var(--display);color:var(--clay);font-size:14px;letter-spacing:.12em}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,6vw,40px);margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:0}
+.names{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:8px}
+.names span{border-bottom:1.5px solid var(--line);min-width:120px;display:inline-block;text-align:center;color:var(--muted);padding-bottom:2px}
+.promise{background:var(--clay-soft);border-radius:16px;padding:20px 24px}
+.promise h2{margin:0 0 6px}
+.promise ul{margin:0;padding-left:1.2em}
+section{display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--display);font-weight:400;font-size:22px;color:var(--clay);margin:0}
+.hint{color:var(--muted);font-size:13px;margin:-8px 0 0}
+.q{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 16px;border-top:1px dashed var(--line);padding-top:12px}
+.q .label{font-weight:500}
+.colhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 16px;font-family:var(--display);color:var(--clay);font-size:15px}
+.opts{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.opts span::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--clay);border-radius:4px;margin-right:8px;vertical-align:-1px}
+.blank{border-bottom:1.5px solid var(--line);min-height:26px}
+.rank{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:center;font-size:14px}
+.rank .box{width:34px;height:28px;border:1.5px solid var(--line);border-radius:8px}
+.shared .opts{flex-direction:row;flex-wrap:wrap;gap:6px 20px}
+.line{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.line .blank{flex:1;min-width:140px}
+.sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.sign div{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.mobile-tag{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px}
+@media (max-width:560px){
+  .q,.colhead,.rank{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .q .label,.rank .label{grid-column:1/-1;margin-bottom:6px}
+  .colhead .label{display:none}
+  .sign{grid-template-columns:1fr}
+}
+.yn{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.yn span::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--clay);border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ask{font-size:13px;color:var(--clay);background:var(--clay-soft);border-radius:10px;padding:8px 12px;margin:0}
+.tall{min-height:56px;background:repeating-linear-gradient(to bottom,transparent 0 26px,var(--line) 26px 27.5px)}
+.tall.blank{border-bottom:1.5px solid var(--line)}
+.dl{display:flex;justify-content:center;margin:0 auto 4px;max-width:820px}.dl a{background:var(--clay);color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-family:var(--display);font-size:15px}.dl a:hover{opacity:.9}
+@media print{.dl{display:none}}
+</style>
+</head>
+<body>
+
+
+<div class="dl"><a href="money-check.pdf" id="dl" download="婚前財務對帳表.pdf">下載 PDF（可列印）</a></div>
+<div class="wrap"><div class="sheet"><header class="top"><div class="brand">自在夫妻日記</div><h1>婚前財務對帳表</h1><p class="lede">7 件婚前一定要聊的事。兩個人先各自填，再一起對照，不一樣的地方就是要聊的地方。</p><div class="names"><span>我：</span><span>你：</span><span>日期：</span></div></header><div class="promise"><h2>聊之前的三個約定</h2><ul><li>只聽不批評，對方說完再回應</li><li>可以說「這題我還沒準備好」，下次再聊</li><li>今天是為了一起規劃，不是比誰比較會存錢</li></ul></div><section><h2>一、婚禮</h2><p class="hint">婚前第一筆一起花的大錢，也是最好的練習。</p><p class="ask">開口可以這樣問：「你心中理想的婚禮長什麼樣子？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">想怎麼辦</div><div class="opts"><span>大宴客</span><span>小型婚禮</span><span>家宴</span><span>拍婚紗</span><span>登記</span><span>還沒想過</span></div><div class="opts"><span>大宴客</span><span>小型婚禮</span><span>家宴</span><span>拍婚紗</span><span>登記</span><span>還沒想過</span></div></div><div class="q"><div class="label">妝髮新秘、攝影、婚紗，哪些你覺得要請專業的？哪些可以省？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">家宴、宴客要請哪些人？客人名單和桌數怕不怕兩邊家裡不同意？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">婚禮費用，你覺得要怎麼分？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">聘金、嫁妝，你和家裡的想法是什麼？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">收到的禮金，你覺得要怎麼處理？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>二、花錢習慣</h2><p class="hint">先各自寫，再念給對方聽。想法不一樣的地方，就是要聊的。</p><p class="ask">開口可以這樣問：「你覺得什麼東西最值得花錢？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">每個月沒存到錢，你會怎麼想？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">對方買什麼東西，你會覺得太浪費？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">兩個人吃飯、約會，你希望怎麼付？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">節日和紀念日，你希望怎麼過？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">你在意另一半賺多少嗎？為什麼？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>三、存款與負債</h2><p class="hint">不用寫數字，勾範圍就好。</p><p class="ask">開口可以這樣問：「你覺得存到多少，會讓你有安全感？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">存款大概有多少</div><div class="opts"><span>50 萬以下</span><span>50–100 萬</span><span>100–300 萬</span><span>300–500 萬</span><span>500 萬以上</span></div><div class="opts"><span>50 萬以下</span><span>50–100 萬</span><span>100–300 萬</span><span>300–500 萬</span><span>500 萬以上</span></div></div><div class="q"><div class="label">目前有的負債</div><div class="opts"><span>房貸</span><span>信貸</span><span>股票質押</span><span>學貸</span><span>車貸</span><span>信用卡分期</span><span>借親友的錢</span><span>都沒有</span></div><div class="opts"><span>房貸</span><span>信貸</span><span>股票質押</span><span>學貸</span><span>車貸</span><span>信用卡分期</span><span>借親友的錢</span><span>都沒有</span></div></div><div class="q"><div class="label">你希望另一半知道你多少財務狀況？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">如果對方婚前有負債，你覺得要怎麼處理？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">你怎麼看信用卡分期？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>四、投資方式</h2><p class="hint">怎麼投沒有對錯，重點是兩個人都知道風險，也承擔得起。</p><p class="ask">開口可以這樣問：「你投資是為了什麼？這筆錢如果虧掉，會影響我們的生活嗎？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">現在怎麼投資</div><div class="opts"><span>沒有</span><span>ETF／定期定額</span><span>個股長期持有</span><span>當沖、短線</span></div><div class="opts"><span>沒有</span><span>ETF／定期定額</span><span>個股長期持有</span><span>當沖、短線</span></div></div><div class="q"><div class="label">虧多少會睡不著</div><div class="opts"><span>一點都不行</span><span>虧 10% 還好</span><span>虧 30% 也撐得住</span></div><div class="opts"><span>一點都不行</span><span>虧 10% 還好</span><span>虧 30% 也撐得住</span></div></div><div class="q"><div class="label">你怎麼看當沖、短線這類投資？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">投資虧錢的時候，你希望另一半怎麼反應？</div><div class="blank tall"></div><div class="blank tall"></div></div></section></div><div class="sheet"><section><h2>五、房子</h2><p class="ask">開口可以這樣問：「如果我們要買房，你希望頭期款怎麼準備？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">什麼時候買房</div><div class="opts"><span>婚前</span><span>婚後</span><span>先租屋</span><span>還沒想過</span></div><div class="opts"><span>婚前</span><span>婚後</span><span>先租屋</span><span>還沒想過</span></div></div><div class="q"><div class="label">頭期款怎麼出</div><div class="opts"><span>兩人各出一半</span><span>按收入比例</span><span>一方出</span><span>家裡幫忙</span></div><div class="opts"><span>兩人各出一半</span><span>按收入比例</span><span>一方出</span><span>家裡幫忙</span></div></div><div class="q"><div class="label">房貸誰負擔</div><div class="opts"><span>各一半</span><span>按收入比例</span><span>一方負擔</span></div><div class="opts"><span>各一半</span><span>按收入比例</span><span>一方負擔</span></div></div><div class="q"><div class="label">房子登記誰的名字，你怎麼想？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">哪些大決定，一定要兩個人一起決定？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>六、原生家庭</h2><p class="hint">不是比誰家比較好，是讓小家庭提早有心理準備。</p><p class="ask">開口可以這樣問：「爸媽退休後的生活費夠嗎？」</p><div class="colhead"><div class="label"></div><div>我家</div><div>你家</div></div><div class="q"><div class="label">每月孝親費</div><div class="opts"><span>沒有</span><span>5,000 以下</span><span>5,000–10,000</span><span>10,000 以上</span></div><div class="opts"><span>沒有</span><span>5,000 以下</span><span>5,000–10,000</span><span>10,000 以上</span></div></div><div class="q"><div class="label">爸媽的退休生活</div><div class="opts"><span>自己顧得好</span><span>需要一點幫忙</span><span>主要靠孩子</span><span>不太清楚</span></div><div class="opts"><span>自己顧得好</span><span>需要一點幫忙</span><span>主要靠孩子</span><span>不太清楚</span></div></div><div class="q"><div class="label">家裡有沒有負債</div><div class="opts"><span>沒有</span><span>有，已在處理</span><span>有，需要我幫忙</span><span>不太清楚</span></div><div class="opts"><span>沒有</span><span>有，已在處理</span><span>有，需要我幫忙</span><span>不太清楚</span></div></div><div class="q"><div class="label">孝親費兩邊要怎麼給，你覺得才公平？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">爸媽開口要錢時，你希望我們怎麼處理？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">過年紅包，你覺得各自包給自己爸媽，還是一起包？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">爸媽給的錢，你覺得算誰的？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section class="shared"><h2>七、婚後的規則</h2><p class="hint">這一區兩個人一起填。</p><p class="ask">開口可以這樣問：「一筆花費超過多少錢，你希望我先跟你商量再買？」</p>
+<div class="q" style="grid-template-columns:1fr"><div class="label">婚後的錢怎麼分</div><div class="opts"><span>全部放一起</span><span>各出各的</span><span>共同帳戶＋各自的獨立帳戶</span></div></div>
+<div class="q" style="grid-template-columns:1fr"><div class="label">哪些算共同支出</div><div class="opts"><span>房租／房貸</span><span>伙食</span><span>水電網路</span><span>孝親費</span><span>保險</span><span>旅行</span><span>家具家電</span></div></div>
+<div class="q" style="grid-template-columns:1fr"><div class="label">共同支出怎麼出</div><div class="opts"><span>對半分</span><span>按收入比例</span><span>依項目分工</span></div></div>
+<div class="q" style="grid-template-columns:1fr"><div class="label">要不要設共同帳戶？如果要，每個月各放多少、用來付什麼、誰可以動用？</div><div class="blank tall"></div></div>
+<div class="line"><span class="label" style="font-weight:500">單筆超過 NT$</span><div class="blank"></div><span>要先跟對方說</span></div>
+<div class="q" style="grid-template-columns:1fr"><div class="label">誰負責管家裡的帳？</div><div class="blank tall"></div></div><div class="q" style="grid-template-columns:1fr"><div class="label">私房錢，我們怎麼看？</div><div class="blank tall"></div></div>
+<div class="q" style="grid-template-columns:1fr"><div class="label">親友來借錢，我們要怎麼處理？</div><div class="blank tall"></div></div>
+<div class="q" style="grid-template-columns:1fr"><div class="label">多久一起看一次錢</div><div class="opts"><span>每週</span><span>每兩週</span><span>每個月</span><span>每一季</span><span>每半年</span></div></div>
+<div class="q" style="grid-template-columns:1fr"><div class="label">什麼時候要重新討論</div><div class="opts"><span>買房前</span><span>交屋前</span><span>裝潢前</span><span>懷孕前</span><span>一方換工作或離職</span><span>其他：＿＿＿＿</span></div></div>
+</section><section><h2>對完之後</h2><div class="line"><span>我們答案最不一樣的是</span><div class="blank"></div></div><div class="line"><span>我們決定</span><div class="blank"></div></div><div class="sign"><div><div class="blank"></div>我的簽名</div><div><div class="blank"></div>你的簽名</div><div><div class="blank"></div>日期</div></div></section><footer>自在夫妻日記 ｜ 填完拍照標記我們，讓我們知道你們也聊過了</footer></div></div>
+
+
+</body>
+</html>
