@@ -2,88 +2,229 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="自在夫妻日記｜婚前一定要聊的 7 件金錢話題，兩個人各自填、再一起對照。">
-<title>婚前財務對帳表</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>婚前一定要聊的 7 個金錢話題｜自在夫妻日記</title>
+<meta name="description" content="自在夫妻日記｜婚前一定要聊的 7 個金錢話題。兩個人在手機上各自填，再一起對照，不一樣的地方就是要聊的地方。答案只存在你的手機，不會上傳。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* Layout: one A4-like sheet per section group, two columns 我／你 per question so the couple fills separately then compares */
-:root{
-  --paper:#fbf6f2; --sheet:#ffffff; --ink:#3d2a24; --muted:#8a6f66;
-  --clay:#b5573a; --clay-soft:#f3e1d8; --line:#e6d3ca;
-  --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#1f1714; --sheet:#2a201c; --ink:#f3e7e1; --muted:#c2a99f;
-  --clay:#e08a6c; --clay-soft:#3b2a24; --line:#4a3831; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#1f1714; --sheet:#2a201c; --ink:#f3e7e1; --muted:#c2a99f;
-  --clay:#e08a6c; --clay-soft:#3b2a24; --line:#4a3831; color-scheme:dark}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
-.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
-.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:40px clamp(20px,5vw,48px);display:flex;flex-direction:column;gap:28px}
-header.top{text-align:center;display:flex;flex-direction:column;gap:6px}
-.brand{font-family:var(--display);color:var(--clay);font-size:14px;letter-spacing:.12em}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,6vw,40px);margin:0;text-wrap:balance}
-.lede{color:var(--muted);margin:0}
-.names{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:8px}
-.names span{border-bottom:1.5px solid var(--line);min-width:120px;display:inline-block;text-align:center;color:var(--muted);padding-bottom:2px}
-.promise{background:var(--clay-soft);border-radius:16px;padding:20px 24px}
-.promise h2{margin:0 0 6px}
-.promise ul{margin:0;padding-left:1.2em}
-section{display:flex;flex-direction:column;gap:14px}
-h2{font-family:var(--display);font-weight:400;font-size:22px;color:var(--clay);margin:0}
-.hint{color:var(--muted);font-size:13px;margin:-8px 0 0}
-.q{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 16px;border-top:1px dashed var(--line);padding-top:12px}
-.q .label{font-weight:500}
-.colhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 16px;font-family:var(--display);color:var(--clay);font-size:15px}
-.opts{display:flex;flex-direction:column;gap:4px;font-size:14px}
-.opts span::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--clay);border-radius:4px;margin-right:8px;vertical-align:-1px}
-.blank{border-bottom:1.5px solid var(--line);min-height:26px}
-.rank{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:center;font-size:14px}
-.rank .box{width:34px;height:28px;border:1.5px solid var(--line);border-radius:8px}
-.shared .opts{flex-direction:row;flex-wrap:wrap;gap:6px 20px}
-.line{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
-.line .blank{flex:1;min-width:140px}
-.sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
-.sign div{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-.mobile-tag{display:none}
-footer{text-align:center;color:var(--muted);font-size:12px}
-@media (max-width:560px){
-  .q,.colhead,.rank{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .q .label,.rank .label{grid-column:1/-1;margin-bottom:6px}
-  .colhead .label{display:none}
-  .sign{grid-template-columns:1fr}
-}
-.yn{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
-.yn span::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--clay);border-radius:50%;margin-right:6px;vertical-align:-1px}
-.ask{font-size:13px;color:var(--clay);background:var(--clay-soft);border-radius:10px;padding:8px 12px;margin:0}
-.tall{min-height:56px;background:repeating-linear-gradient(to bottom,transparent 0 26px,var(--line) 26px 27.5px)}
-.tall.blank{border-bottom:1.5px solid var(--line)}
-.dl{display:flex;justify-content:center;margin:0 auto 4px;max-width:820px}.dl a{background:var(--clay);color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-family:var(--display);font-size:15px}.dl a:hover{opacity:.9}
-@media print{.dl{display:none}}
+:root{--paper:#FBF6F2;--card:#fff;--ink:#3D2A24;--muted:#8A6F66;--clay:#B5573A;--clay-soft:#F3E1D8;--line:#E9D8CE;--sage:#536555;--sage-soft:#E3EAE2;
+  --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 60px}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:400}
+header{text-align:center;margin-bottom:18px}
+header img{width:64px;height:64px;border-radius:50%}
+.brand{color:var(--clay);font-family:var(--display);letter-spacing:.1em;font-size:15px;margin-top:4px}
+h1{font-size:clamp(28px,7.4vw,38px);line-height:1.3;margin:10px 0 8px;text-wrap:balance}
+h1 b{color:var(--clay);font-weight:400}
+.lede{color:var(--muted);margin:0 auto;max-width:30em}
+.box{background:var(--card);border-radius:20px;padding:18px 20px;margin:14px 0;box-shadow:0 3px 0 var(--line)}
+.how ol{margin:6px 0 0;padding-left:1.3em}.how li{margin:2px 0}
+.how h2,.promise h2{font-size:20px;margin:0;color:var(--clay)}
+.promise ul{margin:6px 0 0;padding-left:1.2em}
+.tip{background:var(--clay-soft);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:15px}
+.tip b{color:var(--clay)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,246,242,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 0;margin:6px 0 4px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;background:#EFE3DA;border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:10px 6px;font-family:var(--display);font-size:16px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--clay);color:#fff}
+.who{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+.topic{background:var(--card);border-radius:22px;padding:20px 20px 8px;margin:16px 0;box-shadow:0 3px 0 var(--line)}
+.topic h2{display:flex;align-items:center;gap:10px;font-size:24px;margin:0}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--clay);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.ask{background:var(--clay-soft);border-radius:14px;padding:10px 14px;margin:12px 0 6px;font-size:15px}
+.ask small{display:block;color:var(--clay);font-weight:500;font-size:13px}
+.shared-note{display:inline-block;background:var(--sage-soft);color:var(--sage);border-radius:999px;padding:2px 12px;font-size:13px;margin-top:8px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q .l{font-weight:500;margin-bottom:8px}
+.q .l em{font-style:normal;color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:#fff;cursor:pointer;user-select:none}
+.chips input:checked+span{background:var(--clay);border-color:var(--clay);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--clay);outline-offset:2px}
+textarea,.money input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:#FFFDFB;resize:vertical;min-height:52px}
+textarea:focus,.money input:focus{outline:none;border-color:var(--clay)}
+.money{display:flex;align-items:center;gap:8px}.money input{max-width:180px;min-height:0}
+.cmp{display:grid;grid-template-columns:4.2em 1fr;gap:4px 10px;font-size:15px}
+.cmp .k{color:var(--muted)}
+.cmp .v.empty{color:#C2ADA3}
+.diff{display:inline-block;background:var(--clay);color:#fff;border-radius:999px;font-size:12px;padding:0 10px;margin-left:8px;vertical-align:2px;font-weight:400}
+.same{display:inline-block;background:var(--sage-soft);color:var(--sage);border-radius:999px;font-size:12px;padding:0 10px;margin-left:8px;vertical-align:2px;font-weight:400}
+.summary{background:var(--sage);color:#fff;border-radius:18px;padding:14px 18px;margin:12px 0;display:none}
+.summary b{font-family:var(--display);font-weight:400;font-size:18px}
+.nw{background:var(--clay);color:#fff;border-radius:22px;padding:22px 20px;margin:20px 0;text-align:center}
+.nw h3{font-size:22px;margin:0 0 6px}
+.nw p{margin:0 0 14px;opacity:.95}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 22px;font-family:var(--display);font-size:16px;text-decoration:none;cursor:pointer}
+.btn.w{background:#fff;color:var(--clay)}
+.btn.c{background:var(--clay);color:#fff}
+.btn.o{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+.mode-cmp .fill{display:none}.fill-only{display:block}.mode-cmp .fill-only{display:none}
+.cmp-only{display:none}.mode-cmp .cmp-only{display:block}.mode-cmp .cmp.cmp-only{display:grid}.mode-cmp .summary{display:block}
 </style>
 </head>
 <body>
+<div class="wrap" id="app">
+<header>
+  <img src="data:image/jpeg;base64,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" alt="自在夫妻日記">
+  <div class="brand">自在夫妻日記</div>
+  <h1>婚前一定要聊的<br><b>7</b> 個金錢話題</h1>
+  <p class="lede">兩個人先各自填，再一起對照。不一樣的地方，就是要聊的地方。</p>
+</header>
 
+<div class="box how">
+  <h2>怎麼用</h2>
+  <ol>
+    <li>按「我」填自己的答案，再換「另一半」填他的。</li>
+    <li>填完按「一起對照」，會標出哪裡不一樣。</li>
+    <li>第 7 題「婚後規則」兩個人一起填一份就好。</li>
+  </ol>
+  <div class="tip">🔒 答案只存在這支手機的瀏覽器裡，不會上傳，我們也看不到。</div>
+</div>
 
-<div class="dl"><a href="money-check.pdf" id="dl" download="婚前財務對帳表.pdf">下載 PDF（可列印）</a></div>
-<div class="wrap"><div class="sheet"><header class="top"><div class="brand">自在夫妻日記</div><h1>婚前財務對帳表</h1><p class="lede">7 件婚前一定要聊的事。兩個人先各自填，再一起對照，不一樣的地方就是要聊的地方。</p><div class="names"><span>我：</span><span>你：</span><span>日期：</span></div></header><div class="promise"><h2>聊之前的三個約定</h2><ul><li>只聽不批評，對方說完再回應</li><li>可以說「這題我還沒準備好」，下次再聊</li><li>今天是為了一起規劃，不是比誰比較會存錢</li></ul></div><section><h2>一、婚禮</h2><p class="hint">婚前第一筆一起花的大錢，也是最好的練習。</p><p class="ask">開口可以這樣問：「你心中理想的婚禮長什麼樣子？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">想怎麼辦</div><div class="opts"><span>大宴客</span><span>小型婚禮</span><span>家宴</span><span>拍婚紗</span><span>登記</span><span>還沒想過</span></div><div class="opts"><span>大宴客</span><span>小型婚禮</span><span>家宴</span><span>拍婚紗</span><span>登記</span><span>還沒想過</span></div></div><div class="q"><div class="label">妝髮新秘、攝影、婚紗，哪些你覺得要請專業的？哪些可以省？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">家宴、宴客要請哪些人？客人名單和桌數怕不怕兩邊家裡不同意？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">婚禮費用，你覺得要怎麼分？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">聘金、嫁妝，你和家裡的想法是什麼？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">收到的禮金，你覺得要怎麼處理？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>二、花錢習慣</h2><p class="hint">先各自寫，再念給對方聽。想法不一樣的地方，就是要聊的。</p><p class="ask">開口可以這樣問：「你覺得什麼東西最值得花錢？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">每個月沒存到錢，你會怎麼想？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">對方買什麼東西，你會覺得太浪費？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">兩個人吃飯、約會，你希望怎麼付？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">節日和紀念日，你希望怎麼過？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">你在意另一半賺多少嗎？為什麼？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>三、存款與負債</h2><p class="hint">不用寫數字，勾範圍就好。</p><p class="ask">開口可以這樣問：「你覺得存到多少，會讓你有安全感？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">存款大概有多少</div><div class="opts"><span>50 萬以下</span><span>50–100 萬</span><span>100–300 萬</span><span>300–500 萬</span><span>500 萬以上</span></div><div class="opts"><span>50 萬以下</span><span>50–100 萬</span><span>100–300 萬</span><span>300–500 萬</span><span>500 萬以上</span></div></div><div class="q"><div class="label">目前有的負債</div><div class="opts"><span>房貸</span><span>信貸</span><span>股票質押</span><span>學貸</span><span>車貸</span><span>信用卡分期</span><span>借親友的錢</span><span>都沒有</span></div><div class="opts"><span>房貸</span><span>信貸</span><span>股票質押</span><span>學貸</span><span>車貸</span><span>信用卡分期</span><span>借親友的錢</span><span>都沒有</span></div></div><div class="q"><div class="label">你希望另一半知道你多少財務狀況？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">如果對方婚前有負債，你覺得要怎麼處理？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">你怎麼看信用卡分期？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>四、投資方式</h2><p class="hint">怎麼投沒有對錯，重點是兩個人都知道風險，也承擔得起。</p><p class="ask">開口可以這樣問：「你投資是為了什麼？這筆錢如果虧掉，會影響我們的生活嗎？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">現在怎麼投資</div><div class="opts"><span>沒有</span><span>ETF／定期定額</span><span>個股長期持有</span><span>當沖、短線</span></div><div class="opts"><span>沒有</span><span>ETF／定期定額</span><span>個股長期持有</span><span>當沖、短線</span></div></div><div class="q"><div class="label">虧多少會睡不著</div><div class="opts"><span>一點都不行</span><span>虧 10% 還好</span><span>虧 30% 也撐得住</span></div><div class="opts"><span>一點都不行</span><span>虧 10% 還好</span><span>虧 30% 也撐得住</span></div></div><div class="q"><div class="label">你怎麼看當沖、短線這類投資？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">投資虧錢的時候，你希望另一半怎麼反應？</div><div class="blank tall"></div><div class="blank tall"></div></div></section></div><div class="sheet"><section><h2>五、房子</h2><p class="ask">開口可以這樣問：「如果我們要買房，你希望頭期款怎麼準備？」</p><div class="colhead"><div class="label"></div><div>我</div><div>你</div></div><div class="q"><div class="label">什麼時候買房</div><div class="opts"><span>婚前</span><span>婚後</span><span>先租屋</span><span>還沒想過</span></div><div class="opts"><span>婚前</span><span>婚後</span><span>先租屋</span><span>還沒想過</span></div></div><div class="q"><div class="label">頭期款怎麼出</div><div class="opts"><span>兩人各出一半</span><span>按收入比例</span><span>一方出</span><span>家裡幫忙</span></div><div class="opts"><span>兩人各出一半</span><span>按收入比例</span><span>一方出</span><span>家裡幫忙</span></div></div><div class="q"><div class="label">房貸誰負擔</div><div class="opts"><span>各一半</span><span>按收入比例</span><span>一方負擔</span></div><div class="opts"><span>各一半</span><span>按收入比例</span><span>一方負擔</span></div></div><div class="q"><div class="label">房子登記誰的名字，你怎麼想？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">哪些大決定，一定要兩個人一起決定？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section><h2>六、原生家庭</h2><p class="hint">不是比誰家比較好，是讓小家庭提早有心理準備。</p><p class="ask">開口可以這樣問：「爸媽退休後的生活費夠嗎？」</p><div class="colhead"><div class="label"></div><div>我家</div><div>你家</div></div><div class="q"><div class="label">每月孝親費</div><div class="opts"><span>沒有</span><span>5,000 以下</span><span>5,000–10,000</span><span>10,000 以上</span></div><div class="opts"><span>沒有</span><span>5,000 以下</span><span>5,000–10,000</span><span>10,000 以上</span></div></div><div class="q"><div class="label">爸媽的退休生活</div><div class="opts"><span>自己顧得好</span><span>需要一點幫忙</span><span>主要靠孩子</span><span>不太清楚</span></div><div class="opts"><span>自己顧得好</span><span>需要一點幫忙</span><span>主要靠孩子</span><span>不太清楚</span></div></div><div class="q"><div class="label">家裡有沒有負債</div><div class="opts"><span>沒有</span><span>有，已在處理</span><span>有，需要我幫忙</span><span>不太清楚</span></div><div class="opts"><span>沒有</span><span>有，已在處理</span><span>有，需要我幫忙</span><span>不太清楚</span></div></div><div class="q"><div class="label">孝親費兩邊要怎麼給，你覺得才公平？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">爸媽開口要錢時，你希望我們怎麼處理？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">過年紅包，你覺得各自包給自己爸媽，還是一起包？</div><div class="blank tall"></div><div class="blank tall"></div></div><div class="q"><div class="label">爸媽給的錢，你覺得算誰的？</div><div class="blank tall"></div><div class="blank tall"></div></div></section><section class="shared"><h2>七、婚後的規則</h2><p class="hint">這一區兩個人一起填。</p><p class="ask">開口可以這樣問：「一筆花費超過多少錢，你希望我先跟你商量再買？」</p>
-<div class="q" style="grid-template-columns:1fr"><div class="label">婚後的錢怎麼分</div><div class="opts"><span>全部放一起</span><span>各出各的</span><span>共同帳戶＋各自的獨立帳戶</span></div></div>
-<div class="q" style="grid-template-columns:1fr"><div class="label">哪些算共同支出</div><div class="opts"><span>房租／房貸</span><span>伙食</span><span>水電網路</span><span>孝親費</span><span>保險</span><span>旅行</span><span>家具家電</span></div></div>
-<div class="q" style="grid-template-columns:1fr"><div class="label">共同支出怎麼出</div><div class="opts"><span>對半分</span><span>按收入比例</span><span>依項目分工</span></div></div>
-<div class="q" style="grid-template-columns:1fr"><div class="label">要不要設共同帳戶？如果要，每個月各放多少、用來付什麼、誰可以動用？</div><div class="blank tall"></div></div>
-<div class="line"><span class="label" style="font-weight:500">單筆超過 NT$</span><div class="blank"></div><span>要先跟對方說</span></div>
-<div class="q" style="grid-template-columns:1fr"><div class="label">誰負責管家裡的帳？</div><div class="blank tall"></div></div><div class="q" style="grid-template-columns:1fr"><div class="label">私房錢，我們怎麼看？</div><div class="blank tall"></div></div>
-<div class="q" style="grid-template-columns:1fr"><div class="label">親友來借錢，我們要怎麼處理？</div><div class="blank tall"></div></div>
-<div class="q" style="grid-template-columns:1fr"><div class="label">多久一起看一次錢</div><div class="opts"><span>每週</span><span>每兩週</span><span>每個月</span><span>每一季</span><span>每半年</span></div></div>
-<div class="q" style="grid-template-columns:1fr"><div class="label">什麼時候要重新討論</div><div class="opts"><span>買房前</span><span>交屋前</span><span>裝潢前</span><span>懷孕前</span><span>一方換工作或離職</span><span>其他：＿＿＿＿</span></div></div>
-</section><section><h2>對完之後</h2><div class="line"><span>我們答案最不一樣的是</span><div class="blank"></div></div><div class="line"><span>我們決定</span><div class="blank"></div></div><div class="sign"><div><div class="blank"></div>我的簽名</div><div><div class="blank"></div>你的簽名</div><div><div class="blank"></div>日期</div></div></section><footer>自在夫妻日記 ｜ 填完拍照標記我們，讓我們知道你們也聊過了</footer></div></div>
+<div class="box promise">
+  <h2>聊之前的三個約定</h2>
+  <ul>
+    <li>只聽不批評，對方說完再回應</li>
+    <li>可以說「這題我還沒準備好」，下次再聊</li>
+    <li>今天是為了一起規劃，不是比誰比較會存錢</li>
+  </ul>
+  <div class="tip"><b>開口用「我們」：</b>「我們一起看看，以後的錢怎麼安排？」會比「你有多少存款？」好聊很多。</div>
+</div>
 
+<div class="bar">
+  <div class="seg" role="group" aria-label="切換填寫的人">
+    <button type="button" data-tab="me" aria-pressed="true">我</button>
+    <button type="button" data-tab="you" aria-pressed="false">另一半</button>
+    <button type="button" data-tab="cmp" aria-pressed="false">一起對照</button>
+  </div>
+  <div class="who" id="who"></div>
+</div>
 
+<div class="summary" id="summary"></div>
+<div id="topics"></div>
+
+<section class="topic" id="after">
+  <h2><span class="num">✓</span>對完之後</h2>
+  <p class="hint">兩個人一起寫。</p>
+  <div class="q"><div class="l">我們答案最不一樣的是</div><textarea data-key="after.diff" data-shared="1"></textarea></div>
+  <div class="q"><div class="l">我們決定</div><textarea data-key="after.decide" data-shared="1"></textarea></div>
+  <div class="q"><div class="l">下次什麼時候再聊一次？</div><textarea data-key="after.next" data-shared="1" placeholder="例如：交屋前、明年過年前"></textarea></div>
+</section>
+
+<div class="nw">
+  <h3>存款和負債，不知道怎麼開口？</h3>
+  <p>先各自算一次淨資產，再決定要講到多細。<br>自己算、兩個人一起算都可以。</p>
+  <a class="btn w" href="https://freelifeduo.github.io/net-worth/">算我的淨資產 →</a>
+</div>
+
+<div class="tools">
+  <button type="button" class="btn c" id="copy">複製答案（傳給另一半）</button>
+  <a class="btn o" href="money-check.pdf" download="婚前財務對帳表.pdf">下載紙本 PDF</a>
+  <button type="button" class="btn o" id="clear">清除這支手機上的答案</button>
+</div>
+
+<footer>表格設計｜自在夫妻日記<br>聊一次不夠。買房、交屋、裝潢、懷孕、換工作之前，都值得再對一次。</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA=[{"h": "婚禮", "hint": "婚前第一筆一起花的大錢，也是最好的練習。", "ask": "「你心中理想的婚禮長什麼樣子？」", "shared": false, "q": [{"l": "想怎麼辦", "t": "multi", "o": ["大宴客", "小型婚禮", "家宴", "拍婚紗", "登記", "還沒想過"]}, {"l": "妝髮新秘、攝影、婚紗，哪些你覺得要請專業的？哪些可以省？", "t": "text"}, {"l": "家宴、宴客要請哪些人？客人名單和桌數怕不怕兩邊家裡不同意？", "t": "text"}, {"l": "婚禮費用，你覺得要怎麼分？", "t": "text"}, {"l": "聘金、嫁妝，你和家裡的想法是什麼？", "t": "text"}, {"l": "收到的禮金，你覺得要怎麼處理？", "t": "text"}]}, {"h": "花錢習慣", "hint": "先各自寫，再念給對方聽。想法不一樣的地方，就是要聊的。", "ask": "「你覺得什麼東西最值得花錢？」", "shared": false, "q": [{"l": "每個月沒存到錢，你會怎麼想？", "t": "text"}, {"l": "對方買什麼東西，你會覺得太浪費？", "t": "text"}, {"l": "兩個人吃飯、約會，你希望怎麼付？", "t": "text"}, {"l": "節日和紀念日，你希望怎麼過？", "t": "text"}, {"l": "你在意另一半賺多少嗎？為什麼？", "t": "text"}]}, {"h": "存款和負債", "hint": "不用寫數字，勾範圍就好。", "ask": "「你覺得存到多少，會讓你有安全感？」", "shared": false, "q": [{"l": "存款大概有多少", "t": "one", "o": ["50 萬以下", "50–100 萬", "100–300 萬", "300–500 萬", "500 萬以上"]}, {"l": "目前有的負債", "t": "multi", "o": ["房貸", "信貸", "股票質押", "學貸", "車貸", "信用卡分期", "借親友的錢", "都沒有"]}, {"l": "這些負債是怎麼來的？", "t": "text"}, {"l": "有沒有幫別人當保人？", "t": "one", "o": ["沒有", "有", "不確定"]}, {"l": "你希望另一半知道你多少財務狀況？", "t": "text"}, {"l": "如果對方婚前有負債，你覺得要怎麼處理？", "t": "text"}, {"l": "你怎麼看信用卡分期？", "t": "text"}]}, {"h": "投資方式", "hint": "怎麼投沒有對錯，重點是兩個人都知道風險，也承擔得起。", "ask": "「你投資是為了什麼？這筆錢如果虧掉，會影響我們的生活嗎？」", "shared": false, "q": [{"l": "現在怎麼投資", "t": "multi", "o": ["沒有", "ETF／定期定額", "個股長期持有", "當沖、短線"]}, {"l": "虧多少會睡不著", "t": "one", "o": ["一點都不行", "虧 10% 還好", "虧 30% 也撐得住"]}, {"l": "你怎麼看當沖、短線這類投資？", "t": "text"}, {"l": "投資虧錢的時候，你希望另一半怎麼反應？", "t": "text"}]}, {"h": "房子", "hint": "", "ask": "「如果我們要買房，你希望頭期款怎麼準備？」", "shared": false, "q": [{"l": "什麼時候買房", "t": "one", "o": ["婚前", "婚後", "先租屋", "還沒想過"]}, {"l": "頭期款怎麼出", "t": "one", "o": ["兩人各出一半", "按收入比例", "一方出", "家裡幫忙"]}, {"l": "房貸誰負擔", "t": "one", "o": ["各一半", "按收入比例", "一方負擔"]}, {"l": "房子登記誰的名字，你怎麼想？", "t": "text"}, {"l": "哪些大決定，一定要兩個人一起決定？", "t": "text"}]}, {"h": "原生家庭", "hint": "不是比誰家比較好，是讓小家庭提早有心理準備。", "ask": "「爸媽退休後的生活費夠嗎？」", "shared": false, "q": [{"l": "每月孝親費", "t": "one", "o": ["沒有", "5,000 以下", "5,000–10,000", "10,000 以上"]}, {"l": "爸媽的退休生活", "t": "one", "o": ["自己顧得好", "需要一點幫忙", "主要靠孩子", "不太清楚"]}, {"l": "家裡有沒有負債", "t": "one", "o": ["沒有", "有，已在處理", "有，需要我幫忙", "不太清楚"]}, {"l": "孝親費兩邊要怎麼給，你覺得才公平？", "t": "text"}, {"l": "爸媽開口要錢時，你希望我們怎麼處理？", "t": "text"}, {"l": "過年紅包，你覺得各自包給自己爸媽，還是一起包？", "t": "text"}, {"l": "爸媽給的錢，你覺得算誰的？", "t": "text"}]}, {"h": "婚後規則", "hint": "這一區兩個人一起填。", "ask": "「一筆花費超過多少錢，你希望我先跟你商量再買？」", "shared": true, "q": [{"l": "婚後的錢怎麼分", "t": "one", "o": ["全部放一起", "各出各的", "共同帳戶＋各自的獨立帳戶"]}, {"l": "哪些算共同支出", "t": "multi", "o": ["房租／房貸", "伙食", "水電網路", "孝親費", "保險", "旅行", "家具家電"]}, {"l": "共同支出怎麼出", "t": "one", "o": ["對半分", "按收入比例", "依項目分工"]}, {"l": "要不要設共同帳戶？如果要，每個月各放多少、用來付什麼、誰可以動用？", "t": "text"}, {"l": "單筆超過多少錢，要先跟對方說？", "t": "money"}, {"l": "誰負責管家裡的帳？", "t": "text"}, {"l": "私房錢，我們怎麼看？", "t": "text"}, {"l": "親友來借錢，我們要怎麼處理？", "t": "text"}, {"l": "多久一起看一次錢", "t": "one", "o": ["每週", "每兩週", "每個月", "每一季", "每半年"]}, {"l": "什麼時候要重新討論", "t": "multi", "o": ["買房前", "交屋前", "裝潢前", "懷孕前", "一方換工作或離職", "其他"]}]}];
+const KEY='zz-premarital-7-v1';
+const NUM='①②③④⑤⑥⑦';
+let st={tab:'me',me:{},you:{},us:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function store(shared){return shared?st.us:st[st.tab==='you'?'you':'me']}
+
+function render(){
+  const T=document.getElementById('topics');let h='';
+  DATA.forEach((t,ti)=>{
+    h+=`<section class="topic" id="t${ti+1}"><h2><span class="num">${ti+1}</span>${esc(t.h)}</h2>`;
+    if(t.hint&&!t.shared)h+=`<p class="hint">${esc(t.hint)}</p>`;
+    if(t.shared)h+=`<span class="shared-note">這題兩個人一起填一份</span>`;
+    h+=`<div class="ask"><small>開口可以這樣問</small>${esc(t.ask)}</div>`;
+    t.q.forEach((q,qi)=>{
+      const k=`${ti}.${qi}`;
+      h+=`<div class="q" data-q="${k}"><div class="l">${esc(q.l)}${q.t==='multi'?'<em>可複選</em>':''}<span class="badge cmp-only" style="display:inline"></span></div><div class="fill">`;
+      if(q.t==='one'||q.t==='multi'){
+        h+='<div class="chips">'+q.o.map((o,oi)=>`<label><input type="${q.t==='one'?'radio':'checkbox'}" name="q${k}" data-key="${k}" data-shared="${t.shared?1:0}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')+'</div>';
+      }else if(q.t==='money'){
+        h+=`<div class="money">NT$<input inputmode="numeric" data-key="${k}" data-shared="1" placeholder="例如 10,000">以上</div>`;
+      }else{
+        h+=`<textarea data-key="${k}" data-shared="${t.shared?1:0}" rows="2"></textarea>`;
+      }
+      h+=`</div><div class="cmp cmp-only"></div></div>`;
+    });
+    h+='</section>';
+  });
+  T.innerHTML=h;
+}
+function valOf(s,k){const v=s[k];return v==null?'':v}
+function fmt(v){if(Array.isArray(v))return v.join('、');return v}
+function fill(){
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const s=el.dataset.shared==='1'?st.us:store(false);const v=s[el.dataset.key];
+    if(el.type==='radio')el.checked=v===el.value;
+    else if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);
+    else el.value=v||'';
+  });
+}
+function compare(){
+  let diff=0,both=0;
+  DATA.forEach((t,ti)=>t.q.forEach((q,qi)=>{
+    const k=`${ti}.${qi}`,box=document.querySelector(`[data-q="${k}"] .cmp`),badge=document.querySelector(`[data-q="${k}"] .badge`);
+    let h='',b='';
+    if(t.shared){const v=fmt(valOf(st.us,k));h=`<div class="k">一起</div><div class="v ${v?'':'empty'}">${v?esc(v):'還沒填'}</div>`;}
+    else{
+      const a=valOf(st.me,k),c=valOf(st.you,k),fa=fmt(a),fc=fmt(c);
+      const L=ti===5?['我家','你家']:['我','另一半'];
+      h=`<div class="k">${L[0]}</div><div class="v ${fa?'':'empty'}">${fa?esc(fa):'還沒填'}</div><div class="k">${L[1]}</div><div class="v ${fc?'':'empty'}">${fc?esc(fc):'還沒填'}</div>`;
+      if(q.t!=='text'&&fa&&fc){both++;const same=[].concat(a).sort().join('|')===[].concat(c).sort().join('|');if(!same){diff++;b='<span class="diff">不一樣，要聊</span>'}else b='<span class="same">一樣</span>'}
+    }
+    box.innerHTML=h;badge.innerHTML=b;
+  }));
+  document.getElementById('summary').innerHTML=both?`<b>勾選題有 ${diff} 題不一樣</b><br>標著「不一樣，要聊」的，就是今天要聊的地方。寫的題目，請一起念給對方聽。`:`<b>兩個人都填完，這裡會告訴你哪裡不一樣</b><br>先按「我」和「另一半」各自填。`;
+}
+function count(which){let n=0,t=0;DATA.forEach((tp,ti)=>{if(tp.shared)return;tp.q.forEach((q,qi)=>{t++;const v=st[which][`${ti}.${qi}`];if(v&&(!Array.isArray(v)||v.length))n++})});return [n,t]}
+function setTab(tab){
+  st.tab=tab;save();
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+  document.getElementById('app').classList.toggle('mode-cmp',tab==='cmp');
+  const [n,t]=count(tab==='you'?'you':'me');
+  document.getElementById('who').textContent=tab==='cmp'?'兩個人的答案放在一起看':(tab==='me'?'現在填的是：我':'現在填的是：另一半')+`（已填 ${n} / ${t} 題，第 7 題一起填）`;
+  fill();if(tab==='cmp')compare();
+}
+document.addEventListener('input',e=>{
+  const el=e.target;if(!el.dataset||!el.dataset.key)return;
+  const s=el.dataset.shared==='1'?st.us:store(false),k=el.dataset.key;
+  if(el.type==='checkbox'){const v=new Set(s[k]||[]);el.checked?v.add(el.value):v.delete(el.value);s[k]=[...v]}
+  else s[k]=el.value;
+  save();if(st.tab!=='cmp'){const [n,t]=count(st.tab==='you'?'you':'me');document.getElementById('who').textContent=(st.tab==='me'?'現在填的是：我':'現在填的是：另一半')+`（已填 ${n} / ${t} 題，第 7 題一起填）`}
+});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+document.getElementById('copy').addEventListener('click',()=>{
+  const who=st.tab==='you'?'you':'me';let out=`【婚前 7 個金錢話題】${who==='me'?'我':'另一半'}的答案\n`;
+  DATA.forEach((t,ti)=>{out+=`\n${NUM[ti]} ${t.h}\n`;t.q.forEach((q,qi)=>{const v=fmt(valOf(t.shared?st.us:st[who],`${ti}.${qi}`));if(v)out+=`・${q.l}：${v}\n`})});
+  out+='\n表格：自在夫妻日記';
+  (navigator.clipboard?navigator.clipboard.writeText(out):Promise.reject()).then(()=>toast('已複製，可以貼到 LINE 傳給對方')).catch(()=>{prompt('複製下面的文字：',out)});
+});
+document.getElementById('clear').addEventListener('click',()=>{if(confirm('確定要清除這支手機上兩個人的所有答案嗎？')){st={tab:'me',me:{},you:{},us:{}};save();setTab('me');toast('已清除')}});
+render();setTab(st.tab||'me');
+</script>
 </body>
 </html>
